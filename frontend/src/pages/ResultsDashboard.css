@@ -1,0 +1,987 @@
+
+/* Results layout */
+
+.results-dashboard {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #1e293b;
+  text-align: left;
+}
+
+.results-dashboard * {
+  box-sizing: border-box;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.results-heading > div {
+  text-align: left;
+}
+
+.results-eyebrow {
+  display: block;
+  color: #326ab0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.results-heading h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: #172b4d;
+  overflow-wrap: anywhere;
+}
+
+.results-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.results-complete {
+  background: #e8f5ed;
+  color: #166534;
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* Ranking overview */
+
+.results-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.result-stat {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+  min-width: 0;
+}
+
+.result-stat > span {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.result-stat strong {
+  font-size: 28px;
+  font-weight: 800;
+  color: #234b78;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.result-stat small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.results-warning {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-left: 3px solid #d97706;
+  color: #92400e;
+  padding: 14px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+
+/* General ranking panels */
+
+.results-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.results-panel-heading {
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.results-panel-heading h3 {
+  font-size: 19px;
+  color: #172b4d;
+  margin: 0 0 7px;
+}
+
+.results-panel-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* Top candidates */
+
+.top-candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 210px), 1fr)
+  );
+  gap: 16px;
+  align-items: stretch;
+}
+
+.top-candidate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #dce5f0;
+  border-radius: 12px;
+  padding: 22px 18px;
+  text-align: center;
+  background: #fbfdff;
+  min-width: 0;
+}
+
+.candidate-rank {
+  display: inline-block;
+  background: #eaf2ff;
+  color: #234b78;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.candidate-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #e1ecfc;
+  color: #326ab0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 21px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.top-candidate-card h4 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.candidate-filename {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  max-width: 100%;
+}
+
+.candidate-score {
+  color: #234b78;
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: auto;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-progress,
+.breakdown-track {
+  width: 100%;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.score-progress-fill,
+.breakdown-fill {
+  height: 100%;
+  background: #3979c5;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.top-candidate-card > small {
+  display: block;
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.top-skill-summary {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 0 0;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.top-skill-summary span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.top-skill-summary strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #234b78;
+  white-space: nowrap;
+}
+
+
+/* Complete candidate ranking */
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ranking-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.ranking-item-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  transition: background 0.2s ease;
+}
+
+.ranking-item-header:hover {
+  background: #f8fafc;
+}
+
+.ranking-item-header[aria-expanded="true"] {
+  background: #f8fafc;
+}
+
+.ranking-item-header:focus-visible {
+  outline: 2px solid #326ab0;
+  outline-offset: -2px;
+}
+
+.ranking-position {
+  background: #eaf2ff;
+  color: #234b78;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 800;
+  font-size: 14px;
+  min-width: 48px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ranking-person {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.ranking-person strong {
+  font-size: 14px;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.ranking-person small {
+  font-size: 12px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.ranking-score {
+  font-size: 20px;
+  font-weight: 800;
+  color: #234b78;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-toggle {
+  font-size: 21px;
+  color: #64748b;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+
+/* Qualification breakdown */
+
+.candidate-details {
+  border-top: 1px solid #e2e8f0;
+  padding: 24px;
+  background: #f8fafc;
+  text-align: left;
+}
+
+.candidate-details h4 {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: #1e293b;
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.breakdown-item {
+  min-width: 0;
+  text-align: left;
+}
+
+.breakdown-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.breakdown-label span {
+  color: #475569;
+}
+
+.breakdown-label strong {
+  color: #234b78;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Required skills */
+
+.skill-analysis {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.skill-analysis-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.skill-analysis-heading h4 {
+  margin: 0;
+}
+
+.skill-match-count {
+  display: inline-block;
+  padding: 6px 11px;
+  background: #eaf2ff;
+  color: #234b78;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.skill-analysis-group {
+  text-align: left;
+}
+
+.skill-analysis-group + .skill-analysis-group {
+  margin-top: 18px;
+}
+
+.skill-analysis-group h5 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #334155;
+}
+
+.skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.skill-badge-matched {
+  background: #e8f5ed;
+  color: #166534;
+  border: 1px solid #cce8d6;
+}
+
+.skill-badge-missing {
+  background: #fceeee;
+  color: #991b1b;
+  border: 1px solid #f1d0d0;
+}
+
+.skill-analysis-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+
+/* Experience and review notes */
+
+.candidate-verification {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.candidate-verification h4 {
+  margin: 0 0 10px;
+}
+
+.candidate-verification p,
+.candidate-verification li {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.candidate-verification p {
+  margin: 0 0 8px;
+}
+
+.candidate-verification p + h4 {
+  margin-top: 20px;
+}
+
+.candidate-verification ul {
+  padding-left: 20px;
+  margin: 10px 0 0;
+}
+
+.candidate-verification li + li {
+  margin-top: 5px;
+}
+
+.results-disclaimer {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #64748b;
+  margin: 0;
+  text-align: left;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .results-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .results-dashboard {
+    gap: 18px;
+  }
+
+  .results-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .results-heading h2 {
+    font-size: 23px;
+  }
+
+  .result-stat {
+    padding: 16px;
+  }
+
+  .result-stat strong {
+    font-size: 24px;
+  }
+
+  .top-candidate-grid,
+  .breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .results-panel {
+    padding: 16px;
+  }
+
+  .ranking-item-header {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .ranking-position {
+    min-width: 36px;
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .ranking-score {
+    font-size: 16px;
+  }
+
+  .ranking-toggle {
+    width: 18px;
+  }
+
+  .candidate-details {
+    padding: 16px;
+  }
+
+  .skill-analysis-heading {
+    flex-wrap: wrap;
+  }
+
+  .top-skill-summary {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .results-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ranking-item-header {
+    flex-wrap: wrap;
+  }
+
+  .ranking-person {
+    flex-basis: 45%;
+  }
+
+  .breakdown-label {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .score-progress-fill,
+  .breakdown-fill,
+  .ranking-item-header {
+    transition: none;
+  }
+}
+/* =========================================
+   RANKING PHOTOGRAPH INTEGRATION
+   ========================================= */
+
+.results-dashboard .ranking-person {
+  min-width: 0;
+}
+
+.results-dashboard .ranking-person-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.results-dashboard .ranking-person-identity strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.results-dashboard .ranking-person-identity
+.resume-candidate-avatar {
+  flex-shrink: 0;
+}
+
+.results-dashboard .top-candidate-card
+.resume-candidate-avatar {
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+
+  .results-dashboard .ranking-person-identity {
+    gap: 7px;
+  }
+
+  .results-dashboard .ranking-person-identity
+  .resume-candidate-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+}
+/* =========================================================
+   RESULTS HEADER EXPORT ACTIONS
+   ========================================================= */
+
+.results-header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.results-heading > div:first-child {
+  min-width: 0;
+}
+
+.results-heading h2 {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 750px) {
+
+  .results-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .results-header-actions {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .results-header-actions .report-export {
+    width: 100%;
+  }
+
+}
+/* =========================================
+   TIED RANK EXPLANATION
+   Phase 19.3
+========================================= */
+
+.results-tie-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  margin: 20px 0;
+  padding: 20px;
+  background: #f5f7ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 14px;
+}
+
+.results-tie-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+.results-tie-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.results-tie-content h4 {
+  margin: 0 0 8px;
+  color: #3730a3;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.results-tie-content p {
+  margin: 6px 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.results-tie-ranks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.results-tie-rank {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid #c7d2fe;
+  border-radius: 7px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.results-tie-shortlist {
+  padding: 13px 15px;
+  margin: 14px 0;
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 3px solid #6366f1;
+  border-radius: 8px;
+}
+
+.results-tie-shortlist strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #3730a3;
+  font-size: 13px;
+}
+
+.results-tie-content > small {
+  display: block;
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .results-tie-notice {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .results-tie-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .results-tie-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .results-tie-content h4 {
+    font-size: 14px;
+  }
+
+  .results-tie-shortlist {
+    padding: 10px;
+  }
+}
+/* =========================================
+   PHASE 19.5 - AI FALLBACK NOTIFICATION
+========================================= */
+
+.results-fallback-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.results-fallback-notice strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.results-fallback-notice p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.results-fallback-notice small {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* PHASE 19.6.5 - RECRUITMENT DESIGN CONSISTENCY */
+
+.results-heading h2 {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-2xl);
+}
+
+.results-heading p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.results-panel {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+}
+
+.results-panel-heading h3 {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.results-panel-heading p {
+  color: var(--color-text-muted);
+}
+
+.top-candidate-card {
+  background: var(--color-surface-subtle);
+  border-color: var(--color-border);
+  border-radius: var(--card-radius);
+}
+
+.top-candidate-card h4 {
+  color: var(--color-text-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.top-candidate-card > small {
+  color: var(--color-text-muted);
+}
+
+.ranking-item-header {
+  background: var(--color-surface);
+}
+
+.ranking-item-header:hover,
+.ranking-item-header[aria-expanded="true"] {
+  background: var(--color-surface-subtle);
+}
+
+.skill-analysis-empty {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 750px) {
+  .results-heading h2 {
+    font-size: var(--font-size-xl);
+  }
+}
+
+
+/* PHASE 19.6.6 - SHARED COMPONENT CONSISTENCY */
+
+.results-warning {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  border-left-color: var(--color-warning);
+  color: var(--color-warning);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+
+.results-fallback-notice strong {
+  color: var(--color-warning);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.results-fallback-notice p {
+  font-size: var(--font-size-sm);
+}
+
+.results-fallback-notice small {
+  font-size: var(--font-size-xs);
+}
+
+.results-tie-notice {
+  border-radius: var(--card-radius);
+}
+
+.skill-badge {
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.skill-badge-matched {
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}
+
+.skill-badge-missing {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}

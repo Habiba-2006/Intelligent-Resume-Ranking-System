@@ -1,0 +1,402 @@
+
+/* =========================================================
+   REPORT EXPORT COMPONENT
+   ========================================================= */
+
+.report-export {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 100%;
+}
+
+/* EXPORT TRIGGER */
+
+.report-export-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 17px;
+  border: 1px solid #4338ca;
+  border-radius: 9px;
+  background: #4338ca;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.report-export-trigger:hover:not(:disabled) {
+  background: #3730a3;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.18);
+}
+
+.report-export-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.report-export-chevron {
+  transition: transform 0.2s ease;
+}
+
+.report-export-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* DROPDOWN PANEL */
+
+.report-export-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  width: 365px;
+  max-width: calc(100vw - 32px);
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.14);
+  animation: report-panel-enter 0.18s ease;
+}
+
+@keyframes report-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.report-export-heading {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.report-export-heading h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #172554;
+}
+
+.report-export-heading p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* REPORT FORMAT OPTIONS */
+
+.report-export-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #475569;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.report-export-option:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #a5b4fc;
+}
+
+.report-export-option:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.report-format-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 9px;
+}
+
+.report-format-icon.pdf {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.report-format-icon.csv {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.report-format-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.report-format-info strong {
+  font-size: 13px;
+  color: #1e293b;
+  font-weight: 650;
+}
+
+.report-format-info small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.report-export-option > svg {
+  flex-shrink: 0;
+}
+
+/* OPTIONAL PHOTOGRAPHS */
+
+.report-photo-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.report-photo-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #4338ca;
+  cursor: pointer;
+}
+
+.report-photo-note {
+  margin: 7px 0 0 25px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.report-export-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 16px 0;
+}
+
+.report-confidential-note {
+  margin: 14px 0 0;
+  padding: 10px;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* DOWNLOAD STATUS */
+
+.report-export-spinner {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: report-spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes report-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.report-export-error,
+.report-export-success {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 365px;
+  padding: 11px 13px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.report-export-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.report-export-success {
+  color: #166534;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.report-export-error button,
+.report-export-success button {
+  padding: 0 3px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.report-export button:focus-visible,
+.report-export input:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+  .report-export {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .report-export-trigger {
+    width: 100%;
+  }
+
+  .report-export-panel {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  .report-export-error,
+  .report-export-success {
+    max-width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .report-export-panel {
+    animation: none;
+  }
+
+  .report-export-trigger,
+  .report-export-option,
+  .report-export-chevron {
+    transition: none;
+  }
+
+}
+
+
+/* PHASE 19.6.5 - RECRUITMENT DESIGN CONSISTENCY */
+
+.report-export-panel {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.report-export-heading h3 {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.report-export-heading p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.report-export-option {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+}
+
+.report-format-icon {
+  border-radius: var(--radius-md);
+}
+
+.report-format-info strong {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.report-format-info small {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+
+/* PHASE 19.6.6 - SHARED COMPONENT CONSISTENCY */
+
+.report-export-trigger {
+  border-radius: var(--button-radius);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.report-export-error,
+.report-export-success {
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+
+.report-export-error {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.report-export-success {
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}

@@ -1,0 +1,101 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+
+# C++ compiled files
+*.exe
+*.o
+
+# VS Code local settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# ==========================================
+# PHASE 19H - REPOSITORY HYGIENE
+# ==========================================
+
+# Temporary source backups
+*.bak
+*.bak.*
+*.backup
+*.orig
+design-backups/
+
+# Generated testing artifacts
+playwright-report/
+test-results/
+playwright/.cache/
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+.nyc_output/
+
+# Additional Python artifacts
+*.pyo
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Logs and temporary files
+*.log
+*.tmp
+logs/
+temp/
+tmp/
+
+# Compiled and generated artifacts
+*.obj
+*.dll
+*.pdb
+*.so
+*.dylib
+*.tsbuildinfo
+build/
+dist-ssr/
+
+# Local database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+database-backups/
+
+# Runtime uploads and private candidate data
+uploads/
+uploaded_resumes/
+candidate_photos/
+private-data/
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Local editor configuration
+.idea/
+*.local
+
+
+# Generated ranking report PDFs
+/backend/tests/test_reports/*.pdf

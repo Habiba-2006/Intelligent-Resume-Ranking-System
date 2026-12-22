@@ -1,0 +1,1222 @@
+/* ==========================================
+   HASH TABLE VISUALIZER
+========================================== */
+
+.hash-visualizer {
+  --hash-accent: #d97706;
+  --hash-dark: #92400e;
+  --hash-light: #fffbeb;
+  --hash-border: #fde68a;
+  --hash-text: #1e293b;
+  --hash-muted: #64748b;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  min-width: 0;
+  color: var(--hash-text);
+}
+
+.hash-visualizer *,
+.hash-visualizer *::before,
+.hash-visualizer *::after {
+  box-sizing: border-box;
+}
+
+.hash-visualizer button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hash-visualizer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hash-visualizer button:focus-visible,
+.hash-visualizer input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   PANELS AND HEADINGS
+========================================== */
+
+.hash-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.hash-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.hash-panel-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.hash-panel-heading h3 {
+  margin: 0 0 7px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.hash-panel-heading p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.hash-phase {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 20px;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.hash-primary-button,
+.hash-secondary-button,
+.hash-add-button,
+.hash-remove-button {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.hash-primary-button {
+  padding: 12px 22px;
+  background: #d97706;
+  border: 1px solid #d97706;
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hash-primary-button:hover:not(:disabled) {
+  background: #b45309;
+  border-color: #b45309;
+}
+
+.hash-secondary-button {
+  padding: 9px 15px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hash-secondary-button:hover:not(:disabled) {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.hash-add-button {
+  width: 100%;
+  padding: 10px 14px;
+  margin-top: 14px;
+  background: #fffbeb;
+  border: 1px dashed #f59e0b;
+  border-radius: 8px;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hash-add-button:hover:not(:disabled) {
+  background: #fef3c7;
+}
+
+.hash-remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 38px;
+  padding: 0;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 7px;
+  color: #be123c;
+  font-size: 21px;
+}
+
+.hash-remove-button:hover:not(:disabled) {
+  background: #ffe4e6;
+}
+
+/* ==========================================
+   SKILL DATASET EDITORS
+========================================== */
+
+.hash-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hash-skill-editor {
+  min-width: 0;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.hash-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hash-editor-heading h4 {
+  margin: 0;
+  color: #334155;
+  font-size: 15px;
+}
+
+.hash-editor-heading > span {
+  padding: 5px 9px;
+  background: #e2e8f0;
+  border-radius: 6px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hash-skill-editor > p {
+  margin: 9px 0 15px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hash-skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 3px 5px 3px 3px;
+}
+
+.hash-skill-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.hash-skill-number {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hash-skill-row input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 8px 11px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.hash-skill-row input:focus {
+  border-color: #d97706;
+}
+
+.hash-dataset-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ==========================================
+   NOTICES AND EMPTY STATES
+========================================== */
+
+.hash-error,
+.hash-notice,
+.hash-complete {
+  padding: 13px 15px;
+  margin-top: 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.hash-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.hash-notice {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.hash-complete {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-weight: 600;
+}
+
+.hash-empty {
+  padding: 25px 15px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  text-align: center;
+  font-size: 13px;
+}
+
+.hash-empty strong {
+  display: block;
+  color: #475569;
+  font-size: 14px;
+}
+
+.hash-empty p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hash-muted {
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   LIVE OPERATION METRICS
+========================================== */
+
+.hash-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.hash-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #f59e0b;
+  border-radius: 11px;
+}
+
+.hash-metric span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hash-metric strong {
+  color: #b45309;
+  font-size: 25px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   STRING NORMALIZATION
+========================================== */
+
+.hash-normalization {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.hash-normalization-value {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.hash-normalization-value > span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hash-normalization-value code {
+  color: #92400e;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hash-normalization-arrow {
+  color: #d97706;
+  font-size: 25px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hash-normalization-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.hash-normalization-rules span {
+  padding: 6px 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  color: #92400e;
+  font-size: 11px;
+}
+
+/* ==========================================
+   POLYNOMIAL HASH CALCULATION
+========================================== */
+
+.hash-formula {
+  padding: 15px;
+  margin: 12px 0 18px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.hash-formula code {
+  color: #92400e;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hash-calculation-scroll {
+  width: 100%;
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.hash-calculation-table {
+  width: 100%;
+  min-width: 530px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.hash-calculation-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 14px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hash-calculation-table td {
+  padding: 12px 14px;
+  border-top: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.hash-calculation-table td code {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.hash-calculation-table td strong {
+  color: #b45309;
+}
+
+.hash-calculation-active td {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.hash-current-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+}
+
+.hash-current-value span {
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hash-current-value strong {
+  color: #b45309;
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   HASH TABLE BUCKET GRID
+========================================== */
+
+.hash-bucket-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(46px, 1fr));
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+
+.hash-bucket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 6px 2px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  color: #64748b;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.hash-bucket span {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.hash-bucket strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hash-bucket:hover {
+  border-color: #d97706;
+}
+
+.hash-bucket-occupied {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.hash-bucket-collision {
+  background: #ffedd5;
+  border-color: #fb923c;
+  color: #9a3412;
+}
+
+.hash-bucket-active {
+  background: #d97706;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.hash-bucket-selected {
+  outline: 2px solid #92400e;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   BUCKET LEGEND
+========================================== */
+
+.hash-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 18px;
+}
+
+.hash-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.hash-legend i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+.hash-legend-empty {
+  background: #f8fafc;
+}
+
+.hash-legend-occupied {
+  background: #fef3c7;
+}
+
+.hash-legend-collision {
+  background: #ffedd5;
+}
+
+.hash-legend-active {
+  background: #d97706;
+}
+
+/* ==========================================
+   SEPARATE CHAINING
+========================================== */
+
+.hash-chain-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.hash-chain-info span {
+  padding: 6px 10px;
+  background: #f1f5f9;
+  border-radius: 6px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hash-chain-scroll {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  overflow-x: auto;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.hash-chain {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-width: 100%;
+  gap: 10px;
+}
+
+.hash-chain-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 5px;
+  width: 75px;
+  min-height: 75px;
+  padding: 10px;
+  background: #d97706;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+.hash-chain-head span {
+  font-size: 11px;
+}
+
+.hash-chain-head strong {
+  font-size: 23px;
+}
+
+.hash-chain-item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.hash-chain-arrow {
+  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 23px;
+}
+
+.hash-chain-node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 100px;
+  max-width: 220px;
+  min-height: 70px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 2px solid #fcd34d;
+  border-radius: 9px;
+}
+
+.hash-chain-node strong {
+  color: #92400e;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hash-chain-node span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.hash-chain-node-active {
+  background: #fef3c7;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px #fde68a;
+}
+
+.hash-chain-empty {
+  min-width: 90px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ==========================================
+   CURRENT EXECUTION OPERATION
+========================================== */
+
+.hash-step-panel {
+  min-width: 0;
+  padding: 24px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  border-radius: 12px;
+}
+
+.hash-step-label {
+  color: #b45309;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.hash-step-panel h3 {
+  margin: 10px 0;
+  color: #92400e;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.hash-step-panel p {
+  margin: 0;
+  color: #78350f;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.hash-step-panel pre {
+  max-width: 100%;
+  padding: 14px;
+  margin: 16px 0 0;
+  overflow-x: auto;
+  background: #1e293b;
+  border-radius: 8px;
+  color: #fcd34d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   QUALIFICATION MATCHING RESULTS
+========================================== */
+
+.hash-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hash-result-matched,
+.hash-result-missing {
+  min-width: 0;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.hash-result-matched {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.hash-result-missing {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.hash-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.hash-result-heading h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.hash-result-heading > strong {
+  font-size: 24px;
+}
+
+.hash-result-matched > p,
+.hash-result-missing > p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hash-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hash-result-skill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+}
+
+.hash-result-skill > span {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hash-result-skill strong {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SKILL MATCH SCORE
+========================================== */
+
+.hash-score-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  margin-top: 20px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+}
+
+.hash-score-panel > span {
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hash-match-score {
+  color: #b45309;
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hash-score-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  background: #fde68a;
+  border-radius: 20px;
+}
+
+.hash-score-fill {
+  height: 100%;
+  background: #d97706;
+  border-radius: 20px;
+  transition: width 0.35s ease;
+}
+
+.hash-score-panel p {
+  margin: 0;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   STATISTICS AND COMPLEXITY
+========================================== */
+
+.hash-statistics-grid,
+.hash-complexity-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hash-statistics-grid > div,
+.hash-complexity-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 17px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.hash-statistics-grid span,
+.hash-complexity-grid span {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hash-statistics-grid strong,
+.hash-complexity-grid strong {
+  color: #92400e;
+  font-size: 21px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1000px) {
+  .hash-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hash-statistics-grid,
+  .hash-complexity-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .hash-visualizer {
+    gap: 16px;
+  }
+
+  .hash-panel {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .hash-panel-heading h3 {
+    font-size: 17px;
+  }
+
+  .hash-metrics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hash-metric {
+    padding: 13px;
+  }
+
+  .hash-metric strong {
+    font-size: 22px;
+  }
+
+  .hash-result-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hash-bucket-grid {
+    grid-template-columns:
+      repeat(auto-fill, minmax(42px, 1fr));
+    gap: 6px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 480px) {
+  .hash-panel {
+    padding: 14px;
+  }
+
+  .hash-panel-heading {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .hash-panel-heading > div {
+    flex-basis: 100%;
+  }
+
+  .hash-panel-heading h3 {
+    font-size: 16px;
+  }
+
+  .hash-panel-heading p {
+    font-size: 12px;
+  }
+
+  .hash-skill-editor {
+    padding: 12px;
+  }
+
+  .hash-skill-row {
+    grid-template-columns:
+      22px minmax(0, 1fr) 30px;
+    gap: 6px;
+  }
+
+  .hash-remove-button {
+    width: 30px;
+  }
+
+  .hash-primary-button {
+    width: 100%;
+  }
+
+  .hash-normalization {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .hash-normalization-arrow {
+    transform: rotate(90deg);
+  }
+
+  .hash-normalization-value {
+    padding: 13px;
+  }
+
+  .hash-normalization-value code {
+    font-size: 13px;
+  }
+
+  .hash-formula {
+    padding: 11px;
+  }
+
+  .hash-formula code {
+    font-size: 12px;
+  }
+
+  .hash-bucket-grid {
+    grid-template-columns:
+      repeat(auto-fill, minmax(38px, 1fr));
+    gap: 5px;
+  }
+
+  .hash-bucket {
+    min-height: 47px;
+  }
+
+  .hash-chain-scroll {
+    padding: 14px;
+  }
+
+  .hash-step-panel {
+    padding: 17px;
+  }
+
+  .hash-step-panel h3 {
+    font-size: 17px;
+  }
+
+  .hash-score-panel {
+    padding: 17px;
+  }
+
+  .hash-match-score {
+    font-size: 30px;
+  }
+
+  .hash-statistics-grid,
+  .hash-complexity-grid {
+    gap: 8px;
+  }
+
+  .hash-statistics-grid > div,
+  .hash-complexity-grid > div {
+    padding: 12px;
+  }
+
+  .hash-statistics-grid strong,
+  .hash-complexity-grid strong {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hash-visualizer *,
+  .hash-visualizer *::before,
+  .hash-visualizer *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* PHASE 19.6.7 - DSA DESIGN CONSISTENCY */
+
+.hash-panel {
+  background: var(--color-surface, #ffffff);
+  border-color: var(--color-border, #e2e8f0);
+  border-radius: var(--card-radius, 16px);
+  box-shadow: var(--shadow-sm);
+}
+
+.hash-panel-heading h3 {
+  color: var(--color-text-primary, #1e293b);
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.hash-panel-heading p,
+.hash-metric span,
+.hash-legend > span {
+  color: var(--color-text-muted, #64748b);
+}
+
+.hash-skill-row input {
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text-primary, #1e293b);
+  border-color: var(--color-border-strong, #cbd5e1);
+  border-radius: var(--radius-md, 8px);
+}
+
+.hash-skill-row input:focus {
+  border-color: #d97706;
+}
+
+.hash-primary-button,
+.hash-secondary-button,
+.hash-add-button {
+  border-radius: var(--button-radius, 9px);
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.hash-remove-button,
+.hash-error {
+  background: var(--color-danger-bg, #fef2f2);
+  border-color: var(--color-danger-border, #fecaca);
+  color: var(--color-danger, #b91c1c);
+}
+
+.hash-remove-button:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.hash-error,
+.hash-notice,
+.hash-complete {
+  border-radius: var(--radius-md, 8px);
+  overflow-wrap: anywhere;
+}
+
+.hash-metric {
+  background: var(--color-surface-muted, #f8fafc);
+  border-color: var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+}
+
+.hash-step-panel,
+.hash-score-panel {
+  border-radius: var(--radius-lg, 12px);
+}

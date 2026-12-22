@@ -1,0 +1,1492 @@
+/* ==========================================
+   COMPLEXITY PANEL - BASE
+========================================== */
+
+.complexity-comparison {
+  --cx-text: #1e293b;
+  --cx-muted: #64748b;
+  --cx-border: #e2e8f0;
+  --cx-surface: #ffffff;
+  --cx-soft: #f8fafc;
+  --cx-primary: #4f46e5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 32px;
+  color: var(--cx-text);
+  text-align: left;
+}
+
+.complexity-comparison *,
+.complexity-comparison *::before,
+.complexity-comparison *::after {
+  box-sizing: border-box;
+}
+
+.complexity-comparison h2,
+.complexity-comparison h3,
+.complexity-comparison h4,
+.complexity-comparison p {
+  margin: 0;
+}
+
+.complexity-comparison button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.complexity-comparison button:disabled {
+  cursor: not-allowed;
+}
+
+.complexity-comparison button:focus-visible,
+.complexity-comparison input:focus-visible,
+.complexity-comparison summary:focus-visible,
+.complexity-comparison [tabindex="0"]:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ALGORITHM THEMES
+========================================== */
+
+.complexity-theme-heap {
+  --cx-accent: #4f46e5;
+  --cx-accent-text: #4338ca;
+  --cx-accent-light: #eef2ff;
+  --cx-accent-border: #c7d2fe;
+}
+
+.complexity-theme-merge {
+  --cx-accent: #0d9488;
+  --cx-accent-text: #0f766e;
+  --cx-accent-light: #f0fdfa;
+  --cx-accent-border: #99f6e4;
+}
+
+.complexity-theme-hash {
+  --cx-accent: #d97706;
+  --cx-accent-text: #92400e;
+  --cx-accent-light: #fffbeb;
+  --cx-accent-border: #fde68a;
+}
+
+.complexity-theme-trie {
+  --cx-accent: #7c3aed;
+  --cx-accent-text: #6d28d9;
+  --cx-accent-light: #f5f3ff;
+  --cx-accent-border: #ddd6fe;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.complexity-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px;
+  border: 1px solid #c7d2fe;
+  border-radius: 18px;
+  background: linear-gradient(
+    120deg,
+    #eef2ff 0%,
+    #f5f3ff 65%,
+    #ffffff 100%
+  );
+}
+
+.complexity-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--cx-accent-text, #4f46e5);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  line-height: 1.5;
+}
+
+.complexity-section-header h2 {
+  color: #1e1b4b;
+  font-size: clamp(22px, 2.5vw, 29px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.complexity-section-header p {
+  max-width: 680px;
+  margin-top: 10px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.complexity-header-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 78px;
+  height: 78px;
+  border: 1px solid #c7d2fe;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #4f46e5;
+}
+
+/* ==========================================
+   ALGORITHM SUMMARY CARDS
+========================================== */
+
+.complexity-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.complexity-summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--cx-border);
+  border-top: 3px solid var(--cx-accent);
+  border-radius: 15px;
+  background: var(--cx-surface);
+  color: var(--cx-text);
+  text-align: left;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.complexity-summary-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cx-accent);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.complexity-summary-selected {
+  border-color: var(--cx-accent);
+  background: var(--cx-accent-light);
+  box-shadow: 0 0 0 1px var(--cx-accent);
+}
+
+.complexity-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.complexity-algorithm-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--cx-accent-border);
+  border-radius: 13px;
+  background: var(--cx-accent-light);
+  color: var(--cx-accent-text);
+}
+
+.complexity-selected-label {
+  color: var(--cx-accent-text);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.complexity-summary-category {
+  margin-bottom: 6px;
+  color: var(--cx-accent-text);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.complexity-summary-card h3 {
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.complexity-summary-card > p {
+  min-height: 42px;
+  margin-top: 5px;
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.complexity-summary-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cx-accent-border);
+}
+
+.complexity-summary-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.complexity-summary-metrics span {
+  color: var(--cx-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.complexity-summary-metrics strong {
+  color: var(--cx-accent-text);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.complexity-summary-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--cx-muted);
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.complexity-summary-footer > span:last-child {
+  color: var(--cx-accent-text);
+  font-size: 20px;
+}
+
+/* ==========================================
+   SHARED SECTION PANELS
+========================================== */
+
+.complexity-details,
+.complexity-graph,
+.complexity-workflow,
+.complexity-reference {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--cx-border);
+  border-radius: 16px;
+  background: var(--cx-surface);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.complexity-details {
+  border-top: 3px solid var(--cx-accent);
+}
+
+.complexity-details-header,
+.complexity-graph-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.complexity-details-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.complexity-details-header h3,
+.complexity-graph-header h3,
+.complexity-subsection-heading h3 {
+  color: var(--cx-text);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.complexity-details-header p,
+.complexity-graph-header p,
+.complexity-subsection-heading p {
+  margin-top: 6px;
+  color: var(--cx-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.complexity-source-label {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--cx-accent-border);
+  border-radius: 7px;
+  background: var(--cx-accent-light);
+  color: var(--cx-accent-text);
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ==========================================
+   COMPLEXITY TABLE
+========================================== */
+
+.complexity-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cx-border);
+  border-radius: 11px;
+}
+
+.complexity-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.complexity-table caption {
+  padding: 13px 16px;
+  background: var(--cx-soft);
+  color: var(--cx-muted);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.complexity-table thead {
+  background: var(--cx-accent-light);
+}
+
+.complexity-table th,
+.complexity-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid var(--cx-border);
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+.complexity-table thead th {
+  color: var(--cx-accent-text);
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.complexity-table tbody th {
+  min-width: 170px;
+  font-weight: 650;
+}
+
+.complexity-table tbody tr:nth-child(even) {
+  background: var(--cx-soft);
+}
+
+.complexity-table tbody tr:last-child th,
+.complexity-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.complexity-best,
+.complexity-average,
+.complexity-worst,
+.complexity-space {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.complexity-best {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.complexity-average {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.complexity-worst {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.complexity-space {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+/* ==========================================
+   OPERATION EXPLANATIONS
+========================================== */
+
+.complexity-explanations {
+  margin-top: 26px;
+}
+
+.complexity-explanations h4,
+.complexity-tradeoff-grid h4,
+.complexity-justification h4 {
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.complexity-explanation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.complexity-explanation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  background: var(--cx-soft);
+}
+
+.complexity-operation-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--cx-accent-light);
+  color: var(--cx-accent-text);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.complexity-explanation-item strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.complexity-explanation-item p {
+  margin-top: 5px;
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   ADVANTAGES AND LIMITATIONS
+========================================== */
+
+.complexity-tradeoff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.complexity-advantages,
+.complexity-limitations {
+  padding: 19px;
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.complexity-advantages {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.complexity-limitations {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.complexity-tradeoff-grid h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.complexity-tradeoff-grid h4 > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+.complexity-tradeoff-grid ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.complexity-justification {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--cx-accent-border);
+  border-left: 4px solid var(--cx-accent);
+  border-radius: 10px;
+  background: var(--cx-accent-light);
+}
+
+.complexity-justification h4 {
+  color: var(--cx-accent-text);
+}
+
+.complexity-justification p {
+  margin-top: 8px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* ==========================================
+   INTERACTIVE GRAPH HEADER
+========================================== */
+
+.complexity-reset-button {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 150ms ease;
+}
+
+.complexity-reset-button:hover {
+  background: #e0e7ff;
+}
+
+/* ==========================================
+   GRAPH CONTROLS
+========================================== */
+
+.complexity-graph-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-soft);
+}
+
+.complexity-input-control,
+.complexity-scale-control {
+  min-width: 0;
+}
+
+.complexity-input-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.complexity-input-heading label,
+.complexity-control-label {
+  color: var(--cx-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.complexity-input-value {
+  color: #4f46e5;
+  font-size: 23px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.complexity-input-control input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
+
+.complexity-range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 9px;
+  color: var(--cx-muted);
+  font-size: 10px;
+}
+
+.complexity-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.complexity-preset-button {
+  padding: 7px 12px;
+  border: 1px solid var(--cx-border);
+  border-radius: 7px;
+  background: var(--cx-surface);
+  color: #475569;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.complexity-preset-button:hover {
+  border-color: #818cf8;
+}
+
+.complexity-preset-active {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.complexity-scale-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border: 1px solid var(--cx-border);
+  border-radius: 9px;
+  background: #e2e8f0;
+}
+
+.complexity-scale-options button {
+  padding: 10px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.complexity-scale-options .complexity-scale-active {
+  border-color: #c7d2fe;
+  background: #ffffff;
+  color: #4338ca;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+}
+
+.complexity-scale-control p {
+  margin-top: 12px;
+  color: var(--cx-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   GRAPH LEGEND
+========================================== */
+
+.complexity-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 22px 0 16px;
+}
+
+.complexity-legend-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid var(--cx-border);
+  border-radius: 8px;
+  background: var(--cx-soft);
+  color: var(--cx-muted);
+  font-size: 12px;
+  font-weight: 650;
+  opacity: 0.55;
+  transition:
+    opacity 150ms ease,
+    border-color 150ms ease;
+}
+
+.complexity-legend-active {
+  background: var(--cx-surface);
+  color: var(--cx-text);
+  opacity: 1;
+}
+
+.complexity-legend-button:hover:not(:disabled) {
+  border-color: #94a3b8;
+  opacity: 1;
+}
+
+.complexity-legend-button:disabled {
+  opacity: 0.8;
+}
+
+.complexity-legend-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.complexity-legend-button:not(.complexity-legend-active)
+.complexity-legend-dot {
+  filter: grayscale(1);
+}
+
+/* ==========================================
+   SVG CHART
+========================================== */
+
+.complexity-chart-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px 8px;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-surface);
+}
+
+.complexity-chart-svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  height: auto;
+  color: #64748b;
+  font-family: inherit;
+}
+
+.complexity-growth-curve {
+  vector-effect: non-scaling-stroke;
+}
+
+/* ==========================================
+   CALCULATED GROWTH CARDS
+========================================== */
+
+.complexity-values-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 14px;
+}
+
+.complexity-values-heading h4 {
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.complexity-values-heading > span {
+  color: var(--cx-muted);
+  font-size: 11px;
+}
+
+.complexity-growth-values {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.complexity-growth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 16px 12px;
+  border: 1px solid var(--cx-border);
+  border-top: 3px solid;
+  border-radius: 10px;
+  background: var(--cx-soft);
+  text-align: center;
+  transition: opacity 150ms ease;
+}
+
+.complexity-growth-hidden {
+  opacity: 0.6;
+}
+
+.complexity-growth-notation {
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.complexity-growth-value {
+  color: var(--cx-text);
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.complexity-growth-name {
+  color: var(--cx-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.complexity-growth-card small {
+  color: var(--cx-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.complexity-graph-notice {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.complexity-graph-notice strong {
+  font-size: 13px;
+}
+
+.complexity-graph-notice p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   ALGORITHM WORKFLOW
+========================================== */
+
+.complexity-subsection-heading {
+  margin-bottom: 22px;
+}
+
+.complexity-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.complexity-workflow-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--cx-accent-border);
+  border-top: 3px solid var(--cx-accent);
+  border-radius: 12px;
+  background: var(--cx-accent-light);
+}
+
+.complexity-workflow-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.complexity-workflow-number {
+  color: var(--cx-accent-text);
+  font-size: 25px;
+  font-weight: 800;
+  opacity: 0.65;
+}
+
+.complexity-workflow-algorithm {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--cx-accent-text);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.complexity-workflow-card h4 {
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.complexity-workflow-card p {
+  margin-top: 9px;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.complexity-workflow-note {
+  margin-top: 18px;
+  padding: 17px 19px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.complexity-workflow-note strong {
+  font-size: 13px;
+}
+
+.complexity-workflow-note p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   COMPLEXITY NOTATION REFERENCE
+========================================== */
+
+.complexity-notation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.complexity-notation-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-soft);
+}
+
+.complexity-notation-symbol {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd6fe;
+  border-radius: 14px;
+  background: #f5f3ff;
+  color: #6d28d9;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.complexity-notation-card h4 {
+  margin-bottom: 5px;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.complexity-notation-card strong {
+  color: #6d28d9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.complexity-notation-card p {
+  margin-top: 10px;
+  margin-bottom: 16px;
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.complexity-notation-card small {
+  margin-top: auto;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.complexity-notation-notice {
+  margin-top: 18px;
+  padding: 17px 19px;
+  border: 1px solid #ddd6fe;
+  border-radius: 10px;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.complexity-notation-notice strong {
+  font-size: 13px;
+}
+
+.complexity-notation-notice p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   TIME AND SPACE DEFINITIONS
+========================================== */
+
+.complexity-definition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.complexity-definition-grid > div {
+  padding: 17px;
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  background: var(--cx-soft);
+}
+
+.complexity-definition-grid h4 {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.complexity-definition-grid p {
+  margin-top: 7px;
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   EXPANDABLE REFERENCE SECTIONS
+========================================== */
+
+.complexity-expandable {
+  margin-top: 16px;
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  background: var(--cx-surface);
+}
+
+.complexity-expandable summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  color: var(--cx-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.complexity-expandable summary::-webkit-details-marker {
+  display: none;
+}
+
+.complexity-expandable summary::after {
+  content: "+";
+  margin-left: auto;
+  color: #4f46e5;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.complexity-expandable[open] summary::after {
+  content: "−";
+}
+
+.complexity-expandable[open] summary {
+  border-bottom: 1px solid var(--cx-border);
+  border-radius: 10px 10px 0 0;
+  background: var(--cx-soft);
+}
+
+.complexity-expandable-count {
+  margin-left: auto;
+  color: var(--cx-muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.complexity-variable-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 18px;
+}
+
+.complexity-variable-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--cx-border);
+  border-radius: 8px;
+  background: var(--cx-soft);
+}
+
+.complexity-variable-item dt {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-family: Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.complexity-variable-item dd {
+  margin: 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.complexity-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 20px 24px 20px 36px;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.complexity-notes-list li::marker {
+  color: #4f46e5;
+}
+
+/* ==========================================
+   FINAL DISCLAIMER
+========================================== */
+
+.complexity-final-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-soft);
+}
+
+.complexity-notice-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #475569;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.complexity-final-notice h4 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.complexity-final-notice p {
+  margin-top: 6px;
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   RESPONSIVE - SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1250px) {
+
+  .complexity-summary-grid,
+  .complexity-workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .complexity-summary-card > p {
+    min-height: 0;
+  }
+
+  .complexity-growth-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .complexity-graph-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .complexity-notation-grid,
+  .complexity-definition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .complexity-section-header {
+    padding: 24px;
+  }
+
+  .complexity-details,
+  .complexity-graph,
+  .complexity-workflow,
+  .complexity-reference {
+    padding: 22px;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 750px) {
+
+  .complexity-comparison {
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .complexity-section-header {
+    padding: 20px;
+  }
+
+  .complexity-header-icon {
+    display: none;
+  }
+
+  .complexity-summary-grid,
+  .complexity-workflow-grid {
+    gap: 12px;
+  }
+
+  .complexity-summary-card,
+  .complexity-workflow-card {
+    padding: 16px;
+  }
+
+  .complexity-details,
+  .complexity-graph,
+  .complexity-workflow,
+  .complexity-reference {
+    padding: 18px;
+  }
+
+  .complexity-details-header,
+  .complexity-graph-header {
+    flex-wrap: wrap;
+  }
+
+  .complexity-details-header h3,
+  .complexity-graph-header h3,
+  .complexity-subsection-heading h3 {
+    font-size: 19px;
+  }
+
+  .complexity-tradeoff-grid,
+  .complexity-variable-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .complexity-growth-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .complexity-graph-controls {
+    padding: 15px;
+  }
+
+  .complexity-graph-legend {
+    justify-content: flex-start;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE - SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+  .complexity-section-header {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .complexity-section-header h2 {
+    font-size: 22px;
+  }
+
+  .complexity-summary-grid,
+  .complexity-workflow-grid,
+  .complexity-notation-grid,
+  .complexity-definition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .complexity-details,
+  .complexity-graph,
+  .complexity-workflow,
+  .complexity-reference {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .complexity-summary-card h3 {
+    font-size: 18px;
+  }
+
+  .complexity-summary-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .complexity-summary-metrics strong {
+    font-size: 13px;
+  }
+
+  .complexity-details-title {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .complexity-details-title .complexity-algorithm-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .complexity-growth-card {
+    padding: 12px 8px;
+  }
+
+  .complexity-growth-value {
+    font-size: 18px;
+  }
+
+  .complexity-legend-button {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .complexity-expandable summary {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .complexity-expandable-count {
+    margin-left: 0;
+  }
+
+  .complexity-variable-grid {
+    padding: 12px;
+  }
+
+  .complexity-final-notice {
+    padding: 15px;
+    gap: 10px;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .complexity-comparison *,
+  .complexity-comparison *::before,
+  .complexity-comparison *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .complexity-summary-card:hover {
+    transform: none;
+  }
+
+}
+
+
+/* PHASE 19.6.7 - DSA DESIGN CONSISTENCY */
+
+.complexity-summary-card,
+.complexity-details,
+.complexity-graph,
+.complexity-workflow,
+.complexity-reference {
+  border-radius: var(--card-radius, 16px);
+}
+
+.complexity-details,
+.complexity-graph,
+.complexity-workflow,
+.complexity-reference {
+  box-shadow: var(--shadow-sm);
+}
+
+.complexity-summary-card h3,
+.complexity-details-header h3,
+.complexity-graph-header h3,
+.complexity-subsection-heading h3,
+.complexity-workflow-card h4,
+.complexity-notation-card h4 {
+  font-weight: var(--font-weight-bold, 700);
+}
+
+.complexity-reset-button,
+.complexity-preset-button,
+.complexity-legend-button {
+  border-radius: var(--button-radius, 9px);
+}
+
+.complexity-graph-controls,
+.complexity-growth-card,
+.complexity-workflow-card,
+.complexity-notation-card {
+  border-radius: var(--radius-lg, 12px);
+}

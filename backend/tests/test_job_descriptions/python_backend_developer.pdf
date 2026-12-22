@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 667 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+16 TL
+(Python Backend Developer) Tj
+T*
+() Tj
+T*
+(REQUIRED QUALIFICATIONS) Tj
+T*
+(Python, FastAPI and PostgreSQL.) Tj
+T*
+(2-4 years of professional experience.) Tj
+T*
+(Bachelor's degree in Computer Science or IT.) Tj
+T*
+() Tj
+T*
+(PREFERRED QUALIFICATIONS) Tj
+T*
+(Docker and AWS knowledge.) Tj
+T*
+(REST API development projects.) Tj
+T*
+(AWS certification.) Tj
+T*
+() Tj
+T*
+(ADDITIONAL REQUIREMENTS) Tj
+T*
+(Strong communication skills.) Tj
+T*
+(Ability to work in a team.) Tj
+T*
+() Tj
+T*
+(ABOUT THE COMPANY) Tj
+T*
+(Our company uses React and Kubernetes.) Tj
+T*
+() Tj
+T*
+(BENEFITS) Tj
+T*
+(Competitive salary.) Tj
+T*
+(Flexible working hours.) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1029
+%%EOF

@@ -1,0 +1,245 @@
+/* =========================================
+   RESUMERANK SHARED SKELETON COMPONENT
+   PHASE 19F.4
+   ========================================= */
+
+@keyframes rr-skeleton-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+.rr-skeleton {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: var(--radius-sm);
+
+    background: linear-gradient(
+        90deg,
+        #e2e8f0 25%,
+        #f1f5f9 50%,
+        #e2e8f0 75%
+    );
+
+    background-size: 200% 100%;
+
+    animation:
+        rr-skeleton-shimmer
+        1.8s
+        linear
+        infinite;
+}
+
+.rr-skeleton-value {
+    display: inline-block;
+    width: 76px;
+    height: 1em;
+    vertical-align: middle;
+}
+
+.rr-skeleton-heading {
+    width: 70%;
+    height: 18px;
+}
+
+.rr-skeleton-long {
+    width: 100%;
+    height: 12px;
+}
+
+.rr-skeleton-medium {
+    width: 65%;
+    height: 12px;
+}
+
+.rr-skeleton-short {
+    width: 40%;
+    height: 12px;
+}
+
+.rr-skeleton-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.rr-skeleton-avatar-large {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.rr-skeleton-button {
+    width: 100px;
+    height: 34px;
+    border-radius: var(--button-radius);
+}
+
+.rr-skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.rr-skeleton-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: var(--space-4);
+    width: 100%;
+    min-width: 0;
+}
+
+.rr-skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    min-width: 0;
+    padding: var(--card-padding);
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.rr-skeleton-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.rr-skeleton-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+.rr-skeleton-profile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    width: 100%;
+    min-width: 0;
+}
+
+.rr-skeleton-profile-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    background: var(--color-surface);
+}
+
+.rr-skeleton-profile .rr-skeleton-grid {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+.rr-skeleton-table {
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    background: var(--color-surface);
+
+    overflow: hidden;
+}
+
+.rr-skeleton-table-row {
+    display: grid;
+    grid-template-columns:
+        1.5fr 1fr 1fr 1fr 1fr;
+
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.rr-skeleton-table-row:last-child {
+    border-bottom: none;
+}
+
+.rr-skeleton-cell {
+    width: 85%;
+    height: 16px;
+}
+
+@media (max-width: 1100px) {
+    .rr-skeleton-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .rr-skeleton-grid,
+    .rr-skeleton-profile .rr-skeleton-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rr-skeleton-table-row {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: var(--space-3);
+        padding: var(--space-4);
+    }
+
+    .rr-skeleton-cell:nth-child(n + 4) {
+        display: none;
+    }
+
+    .rr-skeleton-avatar-large {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rr-skeleton {
+        animation: none !important;
+        background: #e2e8f0;
+    }
+}
+/* =========================================
+   SHARED LOADING REGION
+   ========================================= */
+
+.rr-loading-region {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+    min-width: 0;
+}
+
+.rr-loading-caption {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-normal);
+}

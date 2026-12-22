@@ -1,0 +1,1209 @@
+/* ========================================
+   RANKING HISTORY PAGE
+======================================== */
+
+.history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  color: #1e293b;
+}
+
+.history-page * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.history-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.history-eyebrow {
+  display: inline-block;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.history-intro h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.history-intro p {
+  margin: 0;
+  max-width: 620px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.history-refresh-button {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-refresh-button:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* ========================================
+   STATISTICS CARDS
+======================================== */
+
+.history-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.history-stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.history-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.history-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #2563eb;
+}
+
+.history-stat-card:nth-child(2)::before {
+  background: #7c3aed;
+}
+
+.history-stat-card:nth-child(3)::before {
+  background: #059669;
+}
+
+.history-stat-card:nth-child(4)::before {
+  background: #d97706;
+}
+
+.history-stat-card > span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.history-stat-card h3 {
+  margin: 14px 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-stat-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* ========================================
+   TABLE CONTAINER
+======================================== */
+
+.history-table-section {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.history-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 25px;
+}
+
+.history-table-header h3 {
+  margin: 0 0 7px;
+  color: #0f172a;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.history-table-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.history-record-count {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ========================================
+   SEARCH AND FILTERS
+======================================== */
+
+.history-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 25px 24px;
+}
+
+.history-search {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.history-search::placeholder {
+  color: #94a3b8;
+}
+
+.history-search:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.history-filter {
+  min-width: 165px;
+  padding: 12px 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.history-filter:focus {
+  border-color: #2563eb;
+}
+
+/* ========================================
+   RANKING HISTORY TABLE
+======================================== */
+
+.history-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+.history-table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.history-table-wrapper::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.history-table-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.history-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.history-table thead {
+  background: #f8fafc;
+}
+
+.history-table th {
+  padding: 14px 12px;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.history-table td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.history-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.history-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Keep action buttons accessible during horizontal scrolling */
+
+.history-table th:last-child,
+.history-table td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  min-width: 170px;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -4px 0 8px rgba(15, 23, 42, 0.025);
+}
+
+.history-table th:last-child {
+  background: #f8fafc;
+  z-index: 2;
+}
+
+.history-table td:last-child {
+  background: #ffffff;
+}
+
+.history-table tbody tr:hover td:last-child {
+  background: #f8fafc;
+}
+
+.history-session-id {
+  color: #64748b;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.history-job-title {
+  display: block;
+  min-width: 110px;
+  max-width: 220px;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.history-date {
+  color: #334155;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.history-time {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* ========================================
+   SCORE VISUALIZATION
+======================================== */
+
+.history-score {
+  min-width: 70px;
+}
+
+.history-score strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #0f172a;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-score-track {
+  width: 70px;
+  height: 6px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.history-score-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #60a5fa
+  );
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+.history-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.history-badge::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.history-badge-completed {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.history-badge-provisional {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.history-view-button {
+  padding: 9px 11px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-view-button:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.history-delete-button {
+  padding: 9px 11px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-delete-button:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.history-page button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.history-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   LOADING AND EMPTY STATES
+======================================== */
+
+.history-empty {
+  padding: 65px 24px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.history-empty h3 {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 17px;
+}
+
+.history-empty p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   ERROR STATE
+======================================== */
+
+.history-error {
+  padding: 20px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #b91c1c;
+}
+
+.history-error strong {
+  font-size: 15px;
+}
+
+.history-error p {
+  margin: 8px 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.history-error button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ========================================
+   SUCCESS NOTIFICATION
+======================================== */
+
+.history-success {
+  padding: 22px;
+  border: 1px solid #a7f3d0;
+  border-left: 4px solid #059669;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #065f46;
+  animation: history-notification-enter 0.25s ease;
+}
+
+.history-success-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.history-success-heading > strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.history-success p {
+  margin: 10px 0;
+  color: #047857;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.history-notification-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #047857;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.history-notification-close:hover {
+  background: #d1fae5;
+}
+
+.history-deletion-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.history-deletion-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  border: 1px solid #a7f3d0;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.history-deletion-summary strong {
+  color: #047857;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-deletion-summary span {
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   DELETE CONFIRMATION DIALOG
+======================================== */
+
+.history-delete-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(540px, calc(100% - 32px));
+  max-width: 540px;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 25px 80px rgba(15, 23, 42, 0.25);
+}
+
+.history-delete-dialog[open] {
+  animation: history-dialog-enter 0.2s ease;
+}
+
+.history-delete-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.history-delete-dialog-content {
+  padding: 30px;
+}
+
+.history-delete-dialog-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  border: 1px solid #fecaca;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.history-delete-dialog h2 {
+  margin: 0 0 10px;
+  color: #0f172a;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#delete-dialog-description {
+  margin: 0 0 24px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ========================================
+   SESSION INFORMATION INSIDE DIALOG
+======================================== */
+
+.history-delete-session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 5px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.history-delete-session-info > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.history-delete-session-info > div:last-child {
+  border-bottom: none;
+}
+
+.history-delete-session-info span {
+  flex-shrink: 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.history-delete-session-info strong {
+  min-width: 0;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   PERMANENT DELETION WARNING
+======================================== */
+
+.history-delete-warning {
+  margin-top: 20px;
+  padding: 17px;
+  border: 1px solid #fecaca;
+  border-left: 3px solid #dc2626;
+  border-radius: 9px;
+  background: #fef2f2;
+}
+
+.history-delete-warning > strong {
+  display: block;
+  margin-bottom: 9px;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.history-delete-warning p {
+  margin: 0 0 10px;
+  color: #991b1b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.history-delete-warning p:last-child {
+  margin-bottom: 0;
+}
+
+.history-delete-dialog .history-error {
+  margin-top: 16px;
+  padding: 15px;
+}
+
+.history-delete-dialog .history-error p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   CONFIRMATION ACTION BUTTONS
+======================================== */
+
+.history-delete-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.history-cancel-button {
+  flex: 1;
+  padding: 13px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-cancel-button:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.history-confirm-delete-button {
+  flex: 1.5;
+  padding: 13px 18px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-confirm-delete-button:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+.history-confirm-delete-button:focus-visible,
+.history-delete-button:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   SESSION SELECTION
+======================================== */
+
+.history-selection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.history-selection h3 {
+  margin: 0 0 8px;
+  color: #1e40af;
+  font-size: 17px;
+}
+
+.history-selection p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.history-selection button {
+  padding: 9px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes history-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes history-notification-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1200px) {
+  .history-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .history-deletion-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .history-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .history-intro h2 {
+    font-size: 24px;
+  }
+
+  .history-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 18px 18px;
+  }
+
+  .history-filter {
+    width: 100%;
+  }
+
+  .history-table-header {
+    padding: 20px 18px;
+  }
+
+  .history-stat-card {
+    padding: 20px;
+  }
+
+  .history-stat-card h3 {
+    font-size: 27px;
+  }
+
+  .history-success {
+    padding: 18px;
+  }
+
+  .history-delete-dialog-content {
+    padding: 24px;
+  }
+
+  .history-table th:last-child,
+  .history-table td:last-child {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .history-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-table-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-selection {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-refresh-button {
+    width: 100%;
+  }
+
+  .history-delete-dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 14px;
+  }
+
+  .history-delete-dialog-content {
+    padding: 20px;
+  }
+
+  .history-delete-dialog h2 {
+    font-size: 20px;
+  }
+
+  .history-delete-dialog-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .history-cancel-button,
+  .history-confirm-delete-button {
+    width: 100%;
+  }
+
+  .history-delete-session-info {
+    padding: 5px 12px;
+  }
+
+  .history-delete-session-info > div {
+    gap: 10px;
+  }
+
+  .history-deletion-summary {
+    gap: 8px;
+  }
+
+  .history-deletion-summary > div {
+    padding: 12px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .history-page *,
+  .history-delete-dialog[open],
+  .history-success {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .history-stat-card:hover {
+    transform: none;
+  }
+}
+
+
+/* PHASE 19.6.5 - RECRUITMENT DESIGN CONSISTENCY */
+
+.history-refresh-button,
+.history-cancel-button {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+  border-radius: var(--button-radius);
+  font-weight: var(--font-weight-semibold);
+}
+
+.history-refresh-button:hover:not(:disabled),
+.history-cancel-button:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+}
+
+.history-stat-card {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+}
+
+.history-stat-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.history-stat-card h3 {
+  color: var(--color-text-heading);
+}
+
+.history-stat-card > span,
+.history-stat-card p {
+  color: var(--color-text-muted);
+}
+
+.history-table-section {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--card-radius);
+}
+
+.history-table-header h3 {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.history-table-header p {
+  color: var(--color-text-muted);
+}
+
+.history-job-title {
+  color: var(--color-text-primary);
+}
+
+.history-view-button,
+.history-delete-button,
+.history-confirm-delete-button,
+.history-selection button {
+  border-radius: var(--button-radius);
+  font-weight: var(--font-weight-semibold);
+}
+
+.history-empty h3 {
+  color: var(--color-text-heading);
+  font-size: var(--font-size-lg);
+}
+
+.history-empty p {
+  color: var(--color-text-muted);
+}
+
+.history-delete-session-info {
+  background: var(--color-surface-subtle);
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.history-selection {
+  background: var(--color-info-bg);
+  border-color: var(--color-info-border);
+  border-radius: var(--card-radius);
+}
+
+.history-selection h3 {
+  color: var(--color-info);
+}
+
+.history-selection p {
+  color: var(--color-text-secondary);
+}
+
+
+/* PHASE 19.6.6 - SHARED COMPONENT CONSISTENCY */
+
+.history-badge {
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.history-badge-completed {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.history-badge-provisional {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.history-error {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.history-error button {
+  background: var(--color-danger);
+  color: #ffffff;
+  border-radius: var(--button-radius);
+}
+
+.history-success {
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  border-left-color: var(--color-success);
+  color: var(--color-success);
+  border-radius: var(--card-radius);
+}
+
+.history-success p {
+  color: var(--color-success);
+}
+
+.history-success-heading > strong {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.history-delete-warning {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+  border-left-color: var(--color-danger);
+  border-radius: var(--radius-md);
+}
+
+.history-delete-warning > strong,
+.history-delete-warning p {
+  color: var(--color-danger);
+}
+
+.history-empty {
+  border-color: var(--color-border);
+}
